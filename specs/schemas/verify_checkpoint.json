@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerifyCheckpoint",
+  "type": "object",
+  "required": ["run_id", "checks_passed", "confidence_score", "grounded_citations", "backflow_triggered"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "checks_passed": { "type": "boolean" },
+    "confidence_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "grounded_citations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "backflow_triggered": { "type": "boolean" },
+    "backflow_target": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

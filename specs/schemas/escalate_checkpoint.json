@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EscalateCheckpoint",
+  "type": "object",
+  "required": ["run_id", "escalated", "severity", "reason"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "escalated": { "type": "boolean" },
+    "severity": { "type": "string", "enum": ["NONE", "SEV3", "SEV2", "SEV1"] },
+    "reason": { "type": "string", "minLength": 1 },
+    "jira_ticket_id": { "type": ["string", "null"] },
+    "recommended_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}
